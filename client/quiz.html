@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiz • EnglishFun</title>
+<link rel="stylesheet" href="assets/styles.css" />
+<script type="module" src="./js/quiz.js" defer></script>
+</head>
+<body>
+<div class="topbar">
+<a class="brand" href="index.html">EnglishFun</a>
+<div>
+<a href="leaderboard.html">Classifica</a>
+<a href="dashboard.html">Dashboard</a>
+</div>
+</div>
+
+
+<div class="page">
+<div class="box" id="start-box">
+<h2 class="title">Scegli il livello e inizia</h2>
+<label>Livello
+<select id="level-select" class="input">
+  <option value="Beginner">Beginner</option>
+  <option value="Intermediate">Intermediate</option>
+  <option value="Advanced">Advanced</option>
+</select>
+</label>
+<label>Numero di domande (max 10)
+<input class="input" id="count-input" type="number" min="1" max="10" value="10" />
+</label>
+<button class="btn" id="start-btn">Inizia quiz</button>
+</div>
+
+
+<div class="box" id="quiz-box" style="display:none">
+<div class="small" style="display:flex;justify-content:space-between;gap:12px;margin-bottom:8px">
+<span id="q-level">Livello: -</span>
+<span id="q-counter">0/10</span>
+</div>
+<h2 class="title" id="q-text">Domanda…</h2>
+<form id="q-form"></form>
+<p class="center" id="q-feedback"></p>
+</div>
+
+
+<div class="box center" id="end-box" style="display:none">
+<h2 class="title">Quiz terminato ✔</h2>
+<p>Hai risposto correttamente a <strong id="end-correct">0</strong> su <strong id="end-total">0</strong>.</p>
+<p>
+<button class="btn" id="restart-btn">Gioca di nuovo</button>
+<button class="btn secondary" id="leaderboard-btn">Controlla la classifica</button>
+</p>
+</div>
+</div>
+</body>
+</html>

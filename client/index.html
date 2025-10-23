@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EnglishFun • Home</title>
+  <link rel="stylesheet" href="assets/styles.css"/>
+  <script type="module">
+    import { apiMe, apiImportFriendUsername } from './js/api.js';
+    document.addEventListener('DOMContentLoaded', async ()=>{
+      const welcome = document.getElementById('welcome');
+      let me = null;
+      try { me = await apiMe(); } catch {}
+      if (me && me.username) {
+        welcome.innerHTML = `<h1 class="title">👋 Ciao ${me.username}!</h1><p>Pronto per una nuova sfida?</p>`;
+        document.getElementById('auth-links').style.display='none';
+      } else {
+        welcome.innerHTML = `<h1 class="title">Benvenuto su EnglishFun 🇬🇧</h1><p>Accedi o registrati per salvare i punti.</p>`;
+        document.getElementById('auth-links').style.display='block';
+      }
+    
+      document.getElementById('btn-gioca').addEventListener('click', async ()=>{
+        try { await apiMe(); location.href='quiz.html'; }
+        catch { alert('Devi fare login'); location.href='login.html'; }
+      });
+
+
+      document.getElementById('btn-import').add_argument('click', async ()=>{
+        const v = (document.getElementById('friend-username').value||'').trim();
+        if (!v) return alert('Inserisci username amico');
+        try { await apiMe(); } catch { alert('Devi essere loggato'); return location.href='login.html'; }
+        try { await apiImportFriendUsername(v); alert('Amico aggiunto'); document.getElementById('friend-username').value=''; }
+        catch(e){ alert(e.error || 'Errore import'); }
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <span class="brand">EnglishFun</span>
+    <div>
+      <a href="quiz.html">Gioca</a>
+      <a href="leaderboard.html">Classifica</a>
+      <a href="dashboard.html">Dashboard</a>
+      <span id="auth-links" style="display:none">
+        <a href="login.html">Login</a>
+        <a href="register.html">Registrati</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="box" id="welcome"></div>
+    <p class="center"><button class="btn" id="btn-gioca">🎮 Gioca ora</button></p>
+
+    <div class="box" style="margin-top:30px;">
+      <h2 class="title">🎁 Invita un amico</h2>
+      <p class="small">Aggiungi un amico alla tua classifica scrivendo il suo username (deve essere registrato).</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input class="input" id="friend-username" placeholder="Username amico"/>
+        <button class="btn secondary" id="btn-import">Importa amico</button>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
